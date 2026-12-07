@@ -636,6 +636,11 @@ PROVAS = [
      ('/img/mencao-computacional-mundo.jpg',
       'Capa do portal Computacional em 16/11/2026, com a nota sobre o Mundo do site em Últimas Notícias',
       1000, 314)),
+    ('Artigo "Da habilidade à aula" publicado na SBC Horizontes',
+     'O texto, na seção Educação do portal da Sociedade Brasileira de Computação, apresenta o material didático aberto: '
+     'organizado pela habilidade da BNCC, pensado para funcionar sem laboratório e com orientação para docentes de outras áreas.',
+     'SBC Horizontes, 06/12/2026',
+     'https://horizontes.sbc.org.br/index.php/2026/12/da-habilidade-a-aula/'),
 ]
 
 
