@@ -1771,6 +1771,286 @@ def pagina_hora_codigo(cfg):
     return head + '\n' + moldura('hora-do-codigo.html', 'ohtopico.com.br/hora-do-codigo', '/', conteudo, 'Pronto', 'hora-do-codigo')
 
 
+ADVENTO_DIAS = [
+    # (dia, tipo, título, texto, pergunta-resposta ou None, (link, nome da atividade))
+    (1, 'Desafio', 'Números em binário',
+     'O computador guarda tudo com apenas dois algarismos, 0 e 1. Cada posição vale o dobro da anterior, da direita para a esquerda: 1, 2, 4, 8, 16.',
+     ('Quanto vale o número binário 10110?', '22. Somando as posições acesas: 16 + 4 + 2 = 22.'),
+     ('/computacao-desplugada/cartoes-de-pontos-binario/', 'Cartões de pontos: números em binário')),
+    (2, 'Desafio', 'Mensagem secreta',
+     'Na cifra de César, cada letra é trocada pela que está algumas posições à frente no alfabeto. Com deslocamento 3, A vira D, B vira E, e assim por diante.',
+     ('Decifre a palavra QDWDO, escrita com deslocamento 3.', 'NATAL. Basta voltar três letras em cada uma: Q vira N, D vira A, W vira T.'),
+     ('/material-didatico/jogos/cifra.html', 'Jogo Cifra de César')),
+    (3, 'Desafio', 'O algoritmo da árvore',
+     'Um algoritmo é uma sequência de passos em uma ordem que funciona. Montar a árvore de Natal também tem um algoritmo.',
+     ('Coloque em ordem: pendurar os enfeites, encaixar os galhos, colocar a estrela no topo, montar a base.',
+      'Montar a base, encaixar os galhos, pendurar os enfeites e, por último, colocar a estrela no topo.'),
+     ('/material-didatico/jogos/passo-a-passo.html', 'Jogo Passo a Passo')),
+    (4, 'Desafio', 'O pisca-pisca',
+     'Um pisca-pisca repete sempre o mesmo par de comandos: acender e apagar. A repetição deixa o programa mais curto.',
+     ('Para piscar 12 vezes sem repetição são 24 comandos. Quantos comandos são necessários usando repetição?',
+      'Três: "repita 12 vezes", "acender" e "apagar".'),
+     ('/material-didatico/jogos/repete-repete.html', 'Jogo Repete, Repete')),
+    (5, 'Atividade', 'Uma imagem feita de números',
+     'Toda imagem na tela é uma grade de pontinhos, os pixels. Em uma imagem em preto e branco, cada pixel pode ser 0 (branco) ou 1 (preto).',
+     ('Em uma grade de 5 por 5, como fica a linha do meio de uma árvore que ocupa as três casas centrais?', '01110: branco, três pretos e branco.'),
+     ('/computacao-desplugada/imagem-feita-de-numeros/', 'Imagem feita de números')),
+    (6, 'Atividade', 'O truque da paridade',
+     'Quando um dado viaja pela internet, um bit extra ajuda a descobrir se algo mudou no caminho. É o mesmo princípio de um truque de mágica que dá para fazer com cartões na sala.',
+     None,
+     ('/computacao-desplugada/truque-da-paridade/', 'O truque da paridade')),
+    (7, 'Atividade', 'Começa a Hora do Código',
+     'De 7 a 13 de dezembro acontece a Semana da Educação em Computação, quando muitas escolas fazem uma hora de programação com a turma inteira.',
+     None,
+     ('/hora-do-codigo/', 'Roteiros da Hora do Código')),
+    (8, 'Desafio', 'Quantas senhas existem?',
+     'Cada dígito de uma senha numérica pode ser qualquer algarismo de 0 a 9. Quanto mais dígitos, mais difícil adivinhar.',
+     ('Quantas senhas diferentes de 4 dígitos existem?', '10.000, de 0000 a 9999 (10 × 10 × 10 × 10).'),
+     ('/computacao-desplugada/senhas-e-combinacoes/', 'Quantas senhas existem?')),
+    (9, 'Curiosidade', 'Grace Hopper e o bug',
+     'Grace Hopper nasceu em 9 de dezembro de 1906. Ela criou um dos primeiros compiladores e ajudou a popularizar a palavra bug: em 1947, a equipe dela encontrou uma mariposa presa dentro do computador Mark II e colou o inseto no caderno de registro.',
+     None,
+     ('/material-didatico/jogos/python.html', 'Horta em Python')),
+    (10, 'Curiosidade', 'Ada Lovelace',
+     'Ada Lovelace nasceu em 10 de dezembro de 1815. Ela escreveu o que é considerado o primeiro programa de computador, para uma máquina que nem chegou a ser construída: a Máquina Analítica de Charles Babbage.',
+     ('Ada imaginou que a máquina poderia fazer mais do que contas. O que ela sugeriu?', 'Que a máquina poderia compor música, se as notas fossem representadas por símbolos.'),
+     ('/material-didatico/jogos/robo.html', 'Robô Coletor')),
+    (11, 'Desafio', 'Adivinhe o número',
+     'Na busca binária, cada pergunta corta as possibilidades pela metade. É assim que um computador encontra um nome em uma lista enorme.',
+     ('Pensei em um número de 1 a 100. Quantas perguntas do tipo "é maior que...?" bastam para descobrir?', 'Sete. Cada resposta corta pela metade: 100, 50, 25, 13, 7, 4, 2, 1.'),
+     ('/material-didatico/jogos/busca-binaria.html', 'Jogo Estante da Busca Binária')),
+    (12, 'Desafio', 'Se, então, senão',
+     'Programas tomam decisões com condições: se algo for verdade, faça isto; senão, faça aquilo.',
+     ('Complete a regra do Papai Noel: se a casa tem chaminé, então ele desce pela chaminé; senão...', 'Senão, ele entra pela porta. Toda condição precisa de um caminho para o caso verdadeiro e outro para o falso.'),
+     ('/material-didatico/jogos/se-entao-senao.html', 'Jogo Se, Então, Senão')),
+    (13, 'Atividade', 'Rede de ordenação',
+     'Computadores ordenam listas comparando dois itens de cada vez. Com giz no chão do pátio, a turma vira uma rede de ordenação e descobre como isso funciona.',
+     ('Para colocar 3 presentes em ordem de tamanho, comparando dois de cada vez, quantas comparações bastam no pior caso?', 'Três comparações.'),
+     ('/computacao-desplugada/rede-de-ordenacao/', 'Rede de ordenação no pátio')),
+    (14, 'Desafio', 'A rota do trenó',
+     'Aplicativos de mapa calculam o caminho mais curto entre dois pontos somando as distâncias dos trechos e comparando as opções.',
+     ('Da casa A até a casa C dá para ir direto (9 km) ou passando pela casa B (A até B 3 km, B até C 4 km). Qual caminho é mais curto?', 'Passando por B: 3 + 4 = 7 km, menos que os 9 km do caminho direto.'),
+     ('/material-didatico/jogos/rotas.html', 'Jogo Rota Mais Curta')),
+    (15, 'Desafio', 'Mapa com poucas cores',
+     'Pintar um mapa sem que dois vizinhos tenham a mesma cor é um problema clássico da computação, estudado com grafos.',
+     ('Qual é o menor número de cores que sempre basta para pintar qualquer mapa desenhado no papel?', 'Quatro. É o Teorema das Quatro Cores, provado em 1976 com a ajuda de um computador.'),
+     ('/computacao-desplugada/mapa-para-colorir-grafos/', 'Mapa para colorir com poucas cores')),
+    (16, 'Atividade', 'Golpes de fim de ano',
+     'Dezembro é época de promoções, e também de mensagens falsas com preços bons demais, links de rastreio de entrega e sorteios que pedem dados pessoais.',
+     ('Qual é o primeiro cuidado antes de clicar em um link de promoção recebido por mensagem?', 'Desconfiar e conferir pelo site ou aplicativo oficial da loja, digitando o endereço, sem clicar no link recebido.'),
+     ('/material-didatico/jogos/golpe.html', 'Jogo Golpe ou Seguro?')),
+    (17, 'Atividade', 'Boato em rede',
+     'Uma notícia falsa se espalha depressa porque cada pessoa repassa para várias outras. Parar para checar antes de compartilhar quebra a corrente.',
+     None,
+     ('/material-didatico/jogos/boato.html', 'Jogo Boato em Rede')),
+    (18, 'Desafio', 'Torre de Hanói',
+     'Na Torre de Hanói, os discos passam de um pino para outro, um de cada vez, sem nunca colocar um disco grande sobre um menor. A solução usa recursão: resolver o problema menor primeiro.',
+     ('Qual é o menor número de movimentos para passar uma torre de 3 discos?', 'Sete movimentos. Com n discos, são 2ⁿ − 1.'),
+     ('/computacao-desplugada/torre-de-hanoi-recursao/', 'Torre de Hanói com discos de papel')),
+    (19, 'Desafio', 'As cores do Natal na tela',
+     'A tela forma todas as cores misturando luz vermelha, verde e azul (RGB). Cada uma vai de 0 a 255.',
+     ('Que cor aparece com vermelho 255, verde 255 e azul 0?', 'Amarelo, a cor da estrela. Na luz, vermelho e verde juntos formam amarelo.'),
+     ('/material-didatico/3d/cubo-rgb.html', 'Cubo das Cores RGB em 3D')),
+    (20, 'Desafio', 'Do bit ao byte',
+     'Um bit é um 0 ou um 1. Oito bits formam um byte, que é o espaço de uma letra simples em um texto.',
+     ('Quantos bytes ocupa a palavra NATAL, uma letra por byte?', 'Cinco bytes, ou 40 bits.'),
+     ('/material-didatico/jogos/vale-bits.html', 'Jogo Vale dos Bits')),
+    (21, 'Curiosidade', 'Começa o verão',
+     'Em 21 de dezembro começa o verão no Brasil e é o dia mais longo do ano no hemisfério sul. A previsão do tempo é feita por computadores que processam milhões de medições de temperatura, chuva e vento.',
+     None,
+     ('/material-didatico/jogos/meteorologista.html', 'Jogo Meteorologista de Dados')),
+    (22, 'Atividade', 'Um chatbot de regras',
+     'Antes da inteligência artificial que conversa, muitos chatbots funcionavam só com regras: se a pessoa escrever tal palavra, responda tal frase.',
+     ('Que regra faria um chatbot responder "Boas festas!" quando alguém escrever "feliz natal"?', 'Se a mensagem contém "natal", então responda "Boas festas!".'),
+     ('/material-didatico/jogos/chatbot.html', 'Jogo Chatbot de Regras')),
+    (23, 'Curiosidade', 'A mensagem de fim de ano viaja em pedaços',
+     'Quando você manda uma mensagem ou uma foto, ela é dividida em pacotes que podem seguir caminhos diferentes pela internet e são montados de novo na ordem certa quando chegam.',
+     None,
+     ('/material-didatico/jogos/pacotes.html', 'Jogo Correio de Pacotes')),
+    (24, 'Presente', 'Um mundo inteiro para explorar',
+     'Para fechar o calendário, o presente é o Mundo do site: uma vila para explorar, com missões de Computação e Matemática ligadas à BNCC, que funciona no navegador e no celular.',
+     None,
+     ('/mundo/', 'Mundo do site')),
+]
+
+
+def pagina_calendario_advento(cfg):
+    site = cfg['site']
+    url = f'{site}/calendario-advento/'
+    titulo = 'Calendário do advento da computação 2026'
+    descricao = ('Calendário do advento com 24 janelas de computação, de 1 a 24 de dezembro: um desafio, uma curiosidade '
+                 'ou uma atividade por dia, com resposta e jogo gratuito do site.')
+    imagem = f'{site}/calendario-advento/og-calendario-advento.jpg'
+    alt = ('Card com o título Calendário do advento da computação, de 1 a 24 de dezembro de 2026, '
+           'com a grade de 24 janelas numeradas ao lado.')
+    ld = json_ld({
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebPage',
+                '@id': url + '#pagina',
+                'url': url,
+                'name': titulo,
+                'description': descricao,
+                'inLanguage': 'pt-BR',
+                'primaryImageOfPage': {'@type': 'ImageObject', 'url': imagem, 'width': 1200, 'height': 630},
+                'author': {'@id': AUTORA['@id']},
+            },
+            {
+                '@type': 'ItemList',
+                '@id': url + '#dias',
+                'name': 'Janelas do calendário do advento da computação',
+                'itemListElement': [{'@type': 'ListItem', 'position': d, 'name': f'{d} de dezembro: {t}',
+                                     'url': f'{url}#dia-{d}'} for d, _, t, *_ in ADVENTO_DIAS],
+            },
+            {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': f'{site}/'},
+                    {'@type': 'ListItem', 'position': 2, 'name': 'Calendário do advento', 'item': url},
+                ],
+            },
+        ],
+    })
+    portas, dias = [], []
+    for d, tipo, nome, texto, pr, (link, atividade) in ADVENTO_DIAS:
+        portas.append(f'<li><button type="button" class="adv-porta adv-c{d % 6}" data-dia="{d}" aria-controls="dia-{d}">'
+                      f'<span class="adv-num">{d}</span><span class="adv-estado">dezembro</span></button></li>')
+        pergunta = ''
+        if pr:
+            pergunta = (f'\n        <p class="adv-pergunta"><strong>{esc(pr[0])}</strong></p>'
+                        f'\n        <details class="adv-resposta"><summary>Ver a resposta</summary><p>{esc(pr[1])}</p></details>')
+        dias.append(f'''    <article class="adv-dia" id="dia-{d}">
+        <p class="rotulo">{d} de dezembro · {tipo}</p>
+        <h3>{esc(nome)}</h3>
+        <p>{esc(texto)}</p>{pergunta}
+        <p><a class="btn98" href="{link}">Continuar em: {esc(atividade)}</a></p>
+    </article>''')
+    conteudo = f'''<article class="texto">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Calendário do advento</li></ol></nav>
+    <p class="rotulo">De 1 a 24 de dezembro de 2026</p>
+    <h1>Calendário do advento <span class="marca">da computação</span></h1>
+    <p class="linha-fina">Uma janela por dia até a véspera de Natal. Cada uma traz um desafio, uma curiosidade ou uma atividade de computação, com resposta e um jogo gratuito do site para continuar.</p>
+    <div class="artigo">
+<p>As janelas abrem no dia certo, pelo horário de Brasília. As dos dias que já passaram ficam abertas, então dá para recuperar o que ficou para trás. Para usar com a turma, projete a página e abra a janela do dia no começo da aula: o desafio leva poucos minutos e a resposta fica escondida até alguém clicar.</p>
+    </div>
+    <ol class="adv-grade" aria-label="Janelas do calendário">
+        {''.join(portas)}
+    </ol>
+    <p class="adv-dica" id="adv-dica" aria-live="polite"></p>
+    <p class="adv-planejar"><button type="button" class="btn98" id="adv-todas">Ver todas as janelas para planejar</button></p>
+    <section class="adv-dias" id="adv-dias" aria-label="Conteúdo das janelas">
+{chr(10).join(dias)}
+    </section>
+    <dialog class="adv-janela" id="adv-janela" aria-labelledby="adv-janela-titulo">
+        <div id="adv-janela-corpo"></div>
+        <p class="adv-nav"><button type="button" class="btn98" id="adv-anterior">Dia anterior</button> <button type="button" class="btn98" id="adv-proximo">Próximo dia</button> <button type="button" class="btn98 escuro" id="adv-fechar">Fechar</button></p>
+    </dialog>
+    <section class="chamada" aria-labelledby="receber">
+        <h2 id="receber">Para receber a janela do dia</h2>
+        <p>A janela de cada dia também aparece no canal no WhatsApp, junto com os materiais novos do site.</p>
+        <a class="btn98" href="https://whatsapp.com/channel/0029VbE27754Y9ltvms5nG2g" target="_blank" rel="noopener">Seguir o canal no WhatsApp</a>
+        <a class="btn98 escuro" href="/hora-do-codigo/">Roteiros da Hora do Código</a>
+    </section>
+</article>
+<style>
+.adv-grade {{ display: grid; gap: 10px; grid-template-columns: repeat(6, 1fr); list-style: none; margin: 22px 0 8px; padding: 0; }}
+.adv-grade li {{ margin: 0; padding: 0; }}
+.adv-porta {{ align-items: center; aspect-ratio: 1; background: var(--c); border: 1.5px solid var(--ink); border-radius: 14px; color: #111; cursor: pointer; display: flex; flex-direction: column; font: inherit; justify-content: center; padding: 4px; position: relative; transition: transform .15s; width: 100%; }}
+.adv-porta:hover, .adv-porta:focus-visible {{ transform: translateY(-2px); }}
+.adv-porta:focus-visible {{ outline: 3px solid var(--accent); outline-offset: 2px; }}
+.adv-num {{ font: 800 clamp(22px, 4vw, 34px)/1 var(--display); }}
+.adv-estado {{ font-size: 11px; letter-spacing: .06em; margin-top: 4px; text-transform: uppercase; }}
+.adv-c0 {{ --c: #fff36b; }} .adv-c1 {{ --c: #b9e6c6; }} .adv-c2 {{ --c: #fbd3d8; }}
+.adv-c3 {{ --c: #cfe3ff; }} .adv-c4 {{ --c: #ffe0b8; }} .adv-c5 {{ --c: #e3d7ff; }}
+.adv-porta.trancada {{ background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, var(--pill) 8px 16px); color: var(--ink-3); cursor: default; }}
+.adv-porta.trancada .adv-num {{ opacity: .55; }}
+.adv-porta.hoje {{ box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--red); }}
+.adv-porta.aberta::after {{ background: var(--ink); border-radius: 50%; content: ""; height: 9px; position: absolute; right: 9px; top: 9px; width: 9px; }}
+.adv-dica {{ color: var(--ink-2); font-size: 14px; min-height: 1.4em; }}
+.adv-planejar {{ margin: 0 0 8px; }}
+.adv-dias.js .adv-dia {{ display: none; }}
+.adv-dias.js.todas .adv-dia {{ display: block; }}
+.adv-dia {{ border-top: 1.5px solid var(--line); padding: 14px 0 4px; }}
+.adv-dia h3 {{ font: 700 22px/1.25 var(--display); margin: 0 0 8px; }}
+.adv-resposta {{ background: var(--mark-soft); border-radius: 12px; margin: 0 0 14px; padding: 10px 14px; }}
+.adv-resposta summary {{ cursor: pointer; font-weight: 600; }}
+.adv-resposta p {{ margin: 8px 0 0; }}
+.adv-janela {{ background: var(--paper); border: 1.5px solid var(--ink); border-radius: 22px; color: var(--ink); max-width: min(560px, 92vw); padding: 22px 24px; }}
+.adv-janela::backdrop {{ background: rgba(0, 0, 0, .45); }}
+.adv-janela .adv-dia {{ border: 0; display: block; padding: 0; }}
+.adv-nav {{ border-top: 1.5px solid var(--line); margin: 14px 0 0; padding-top: 14px; }}
+.adv-nav button[disabled] {{ opacity: .4; pointer-events: none; }}
+@media (max-width: 720px) {{ .adv-grade {{ grid-template-columns: repeat(4, 1fr); }} }}
+@media (max-width: 420px) {{ .adv-grade {{ gap: 8px; grid-template-columns: repeat(3, 1fr); }} }}
+@media (prefers-reduced-motion: reduce) {{ .adv-porta {{ transition: none; }} }}
+</style>
+<script>
+(function () {{
+    var ANO = 2026, MES = 12;
+    var dias = document.getElementById('adv-dias'), janela = document.getElementById('adv-janela');
+    var corpo = document.getElementById('adv-janela-corpo'), dica = document.getElementById('adv-dica');
+    var todas = document.getElementById('adv-todas'), portas = document.querySelectorAll('.adv-porta');
+    var chave = 'advento-' + ANO, abertas = {{}}, atual = 0, planejar = false;
+    try {{ abertas = JSON.parse(localStorage.getItem(chave) || '{{}}'); }} catch (e) {{}}
+    dias.classList.add('js');
+    var p = new Intl.DateTimeFormat('en-CA', {{ timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }}).format(new Date()).split('-');
+    var a = +p[0], m = +p[1], d = +p[2];
+    var ultimo = (a > ANO) ? 24 : (a < ANO || m < MES) ? 0 : Math.min(d, 24);
+    var hoje = (a === ANO && m === MES && d <= 24) ? d : 0;
+    function liberado(n) {{ return planejar || n <= ultimo; }}
+    function pintar() {{
+        portas.forEach(function (b) {{
+            var n = +b.dataset.dia, ok = liberado(n);
+            b.classList.toggle('trancada', !ok);
+            b.classList.toggle('hoje', n === hoje);
+            b.classList.toggle('aberta', !!abertas[n]);
+            b.setAttribute('aria-disabled', ok ? 'false' : 'true');
+            b.querySelector('.adv-estado').textContent = n === hoje ? 'hoje' : ok ? (abertas[n] ? 'aberta' : 'abrir') : 'fechada';
+            b.setAttribute('aria-label', n + ' de dezembro' + (ok ? (abertas[n] ? ', já aberta' : '') : ', abre no dia ' + n));
+        }});
+    }}
+    function abrir(n) {{
+        if (!liberado(n)) {{ dica.textContent = 'A janela ' + n + ' abre em ' + n + ' de dezembro.'; return; }}
+        dica.textContent = '';
+        atual = n;
+        corpo.innerHTML = '';
+        var c = document.getElementById('dia-' + n).cloneNode(true);
+        c.removeAttribute('id');
+        var h = c.querySelector('h3'); h.id = 'adv-janela-titulo';
+        corpo.appendChild(c);
+        document.getElementById('adv-anterior').disabled = n <= 1;
+        document.getElementById('adv-proximo').disabled = !liberado(n + 1) || n >= 24;
+        if (!janela.open) janela.showModal();
+        abertas[n] = 1;
+        try {{ localStorage.setItem(chave, JSON.stringify(abertas)); }} catch (e) {{}}
+        if (window.gtag) gtag('event', 'advento_janela', {{ dia: n }});
+        pintar();
+    }}
+    portas.forEach(function (b) {{ b.addEventListener('click', function () {{ abrir(+b.dataset.dia); }}); }});
+    document.getElementById('adv-anterior').addEventListener('click', function () {{ abrir(atual - 1); }});
+    document.getElementById('adv-proximo').addEventListener('click', function () {{ abrir(atual + 1); }});
+    document.getElementById('adv-fechar').addEventListener('click', function () {{ janela.close(); }});
+    janela.addEventListener('click', function (e) {{ if (e.target === janela) janela.close(); }});
+    janela.addEventListener('close', function () {{ var b = document.querySelector('.adv-porta[data-dia="' + atual + '"]'); if (b) b.focus(); }});
+    todas.addEventListener('click', function () {{
+        planejar = !planejar;
+        dias.classList.toggle('todas', planejar);
+        todas.textContent = planejar ? 'Voltar ao calendário do dia' : 'Ver todas as janelas para planejar';
+        pintar();
+        if (planejar) dias.scrollIntoView({{ behavior: 'smooth' }});
+    }});
+    if (ultimo >= 24 && a >= ANO) todas.parentNode.hidden = true;
+    pintar();
+    var alvo = /^#dia-(\\d+)$/.exec(location.hash);
+    if (alvo) abrir(+alvo[1]);
+}})();
+</script>'''
+    head = cabeca(f'{titulo} | Júlia Quoos', descricao, url, imagem, alt, 'website',
+                  '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' + ld)
+    return head + '\n' + moldura('calendario-advento.html', 'ohtopico.com.br/calendario-advento', '/', conteudo, 'Pronto', 'calendario-advento')
+
+
 MUNDO_PROF_IMAGEM = 'mundo/og-mundo.jpg'
 
 
@@ -2446,7 +2726,7 @@ def atualizar_sitemap(site_dir, cfg, publicados, mentoria_pronta, hoje, mudaram)
         ultimo = max(p['data'] for p in publicados if p['secao'] == sec)
         linhas.append(f'  <url><loc>{cfg["site"]}/blog/categoria/{slug_secao(sec)}/</loc><lastmod>{min(ultimo, hoje)}</lastmod></url>')
     linhas += [f'  <url><loc>{cfg["site"]}/blog/{p["slug"]}/</loc><lastmod>{min(p.get("atualizado", p["data"]), hoje)}</lastmod></url>' for p in publicados]
-    fixas = (['mentoria'] if mentoria_pronta else []) + ['formacao-e-mentoria', 'formacao-continuada', 'formacao-tecnologias-educacionais', 'para-escolas', 'formacao-para-redes', 'apoie', 'privacidade', 'hora-do-codigo', 'mundo/professores', 'prompts-para-professores', 'computacao-na-escola', 'guia-computacao-bncc', 'lei-do-celular-nas-escolas', 'material-adaptado', 'matematica-adaptada', 'assistencia-por-voz', QUIZ_DIR, TESTE_DIR]
+    fixas = (['mentoria'] if mentoria_pronta else []) + ['formacao-e-mentoria', 'formacao-continuada', 'formacao-tecnologias-educacionais', 'para-escolas', 'formacao-para-redes', 'apoie', 'privacidade', 'hora-do-codigo', 'calendario-advento', 'mundo/professores', 'prompts-para-professores', 'computacao-na-escola', 'guia-computacao-bncc', 'lei-do-celular-nas-escolas', 'material-adaptado', 'matematica-adaptada', 'assistencia-por-voz', QUIZ_DIR, TESTE_DIR]
     for pagina in fixas:
         url = f'{cfg["site"]}/{pagina}/'
         lastmod = hoje if pagina in mudaram else (lastmod_atual(xml, url) or hoje)
@@ -2557,6 +2837,7 @@ def main():
                           ('formacao-para-redes', pagina_formacao_redes(cfg)), ('apoie', pagina_apoie(cfg)),
                           ('privacidade', pagina_privacidade(cfg)),
                           ('hora-do-codigo', pagina_hora_codigo(cfg)),
+                          ('calendario-advento', pagina_calendario_advento(cfg)),
                           ('mundo/professores', pagina_mundo_professores(cfg)),
                           ('prompts-para-professores', pagina_prompts(cfg)),
                           ('computacao-na-escola', pagina_computacao(cfg)),
