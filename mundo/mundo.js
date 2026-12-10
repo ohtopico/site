@@ -1710,6 +1710,8 @@
       itens: [['av', 'astronauta', '👩‍🚀'], ['pet', 'astronauta', '👩‍🚀', 'Capacete espacial para o pet'], ['cor', 'camisa:#1b1f4b', '👕', 'Camiseta noite estrelada'], ['cor', 'calca:#c7ccd6', '👖', 'Calça prateada']] },
     magia: { ic: '🔮', nome: 'Kit Feiticeira dos Dados', curto: 'Feiticeira', h: 'd23f00d27dc24c178391a19ffb1557407a43539ada1aff3afa961130b60508d0',
       itens: [['av', 'chapeuMago', '🧙'], ['pet', 'chapeuMago', '🧙', 'Chapéu de mago para o pet'], ['cor', 'camisa:#6a1b9a', '👕', 'Túnica roxa'], ['cor', 'calca:#d4a017', '👖', 'Calça dourada']] },
+    natal: { ic: '🎄', nome: 'Kit de Natal', curto: 'Natal', h: '45de8cc871a2c61ea94d698e39060d708ad69b7634e3cf20a67f06ec5aee27fc',
+      itens: [['av', 'renaApoio', '🦌'], ['av', 'gorroDuende', '🧝'], ['pet', 'renaApoio', '🦌', 'Tiara de rena para o pet'], ['pet', 'gorroDuende', '🧝', 'Gorro de duende para o pet'], ['cor', 'camisa:#b71c1c', '🧶', 'Suéter vermelho de Natal'], ['cor', 'calca:#1b5e20', '👖', 'Calça verde pinheiro'], ['cor', 'camisa:#f4f1ea', '🤍', 'Suéter branco de neve']] },
     neon: { ic: '🌈', nome: 'Kit Neon', curto: 'Neon', h: '4bb7a26e94c0b34b897e27ac2eab27c8df52e1c026146ec40de7d6915aaa9356',
       itens: [['av', 'viseira', '🥽'], ['cor', 'camisa:#39ff88', '👕', 'Camiseta neon'], ['cor', 'cabelo:#ff4fa3', '💗', 'Cabelo rosa neon'], ['cor', 'cabelo:#2fe0d0', '💎', 'Cabelo turquesa'], ['cor', 'cabelo:#a46bff', '💜', 'Cabelo lilás']] }
   };
@@ -1733,10 +1735,7 @@
     { nivel: 4, plano: 'Educador maker', ic: '🔧', nome: 'Coleção Maker',
       itens: [['av', 'lanternaMaker', '⛑️'], ['pet', 'lanternaMaker', '⛑️', 'Capacete com lanterna para o pet'], ['cor', 'camisa:#f57c00', '👕', 'Macacão maker'], ['cor', 'calca:#1e4f8a', '👖', 'Calça de oficina']] },
     { nivel: 5, plano: 'Comunidade & mentoria', ic: '👑', nome: 'Coleção Mentoria',
-      itens: [['av', 'coroaCodigo', '👑'], ['pet', 'coroaCodigo', '👑', 'Coroa de código para o pet'], ['cor', 'camisa:#b8860b', '👕', 'Camiseta dourada'], ['cor', 'calca:#4a1838', '👖', 'Calça vinho'], ['cor', 'cabelo:#e8e8ee', '🤍', 'Cabelo prateado']] },
-    // especial de Natal (dezembro de 2026): para todos os planos; quem liberar fica com as roupas o ano todo
-    { nivel: 1, plano: 'Apoiador entusiasta', rotulo: 'todos os planos', ic: '🎄', nome: 'Coleção de Natal',
-      itens: [['av', 'renaApoio', '🦌'], ['av', 'gorroDuende', '🧝'], ['pet', 'renaApoio', '🦌', 'Tiara de rena para o pet'], ['pet', 'gorroDuende', '🧝', 'Gorro de duende para o pet'], ['cor', 'camisa:#b71c1c', '🧶', 'Suéter vermelho de Natal'], ['cor', 'calca:#1b5e20', '👖', 'Calça verde pinheiro'], ['cor', 'camisa:#f4f1ea', '🤍', 'Suéter branco de neve']] }
+      itens: [['av', 'coroaCodigo', '👑'], ['pet', 'coroaCodigo', '👑', 'Coroa de código para o pet'], ['cor', 'camisa:#b8860b', '👕', 'Camiseta dourada'], ['cor', 'calca:#4a1838', '👖', 'Calça vinho'], ['cor', 'cabelo:#e8e8ee', '🤍', 'Cabelo prateado']] }
   ];
   Object.assign(NOMES_ENFEITE, { boneApoio: 'Boné do apoiador', oculosPixel: 'Óculos pixelados', aureolaBits: 'Auréola de bits', lanternaMaker: 'Capacete com lanterna', coroaCodigo: 'Coroa de código', renaApoio: 'Tiara de rena', gorroDuende: 'Gorro de duende' });
   function produtosColecao(loja) {
