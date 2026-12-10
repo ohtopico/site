@@ -1207,6 +1207,17 @@
     }
     else if (k === 'lanternaMaker') { aba('#f57c00', 0.08); bloco(0.04, 0.08, 0.92, 0.32, '#f57c00'); bloco(0.42, 0.4, 0.16, 0.1, '#f57c00'); if (frente) { naFace(fc, hx, hy, s, s, q(0.36), 0, q(0.28), topo + q(0.14), q(0.18), '#fff6c2'); const [lx, ly] = iso(hx + s / 2 + (fc === 'x' ? s / 2 : 0), hy + s / 2 + (fc === 'y' ? s / 2 : 0), topo + q(0.23)); const g = ctx.createRadialGradient(lx, ly, 1, lx, ly, 16); g.addColorStop(0, 'rgba(255,246,170,.85)'); g.addColorStop(1, 'rgba(255,246,170,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, 16, 0, Math.PI * 2); ctx.fill(); } }
     else if (k === 'coroaCodigo') { bloco(0.1, 0, 0.8, 0.26, '#e6b422'); for (const [o1, o2] of [[0.1, 0.1], [0.74, 0.1], [0.1, 0.74], [0.74, 0.74]]) caixa(hx + q(o1), hy + q(o2), topo + q(0.26), q(0.16), q(0.16), q(0.2), '#e6b422', sem); if (frente) naFace(fc, hx + q(0.1), hy + q(0.1), q(0.8), q(0.8), q(0.3), 0, q(0.2), topo + q(0.06), q(0.14), ['#5ad1ff', '#ff4fa3', '#39d353'][Math.floor(agora / 700) % 3]); const [cx2, cy2] = iso(hx + s / 2, hy + s / 2, topo + q(0.8)); ctx.fillStyle = '#b8860b'; ctx.font = `700 ${Math.max(8, Math.round(Math.abs(iso(hx + s, hy, 0)[0] - iso(hx, hy + s, 0)[0]) * 0.4))}px ui-monospace, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('</>', cx2, cy2 + Math.sin(agora / 400) * 2); }
+    else if (k === 'renaApoio') {   // tiara de rena com nariz vermelho (coleção de Natal do apoiador)
+      const ch = '#8d5a2b';
+      caixa(hx - q(0.04), hy + q(0.42), topo - q(0.02), s + q(0.08), q(0.16), q(0.08), '#c62828', sem);
+      caixa(hx + q(0.12), hy + q(0.44), topo + q(0.06), q(0.12), q(0.12), q(0.7), ch, sem); caixa(hx - q(0.06), hy + q(0.44), topo + q(0.42), q(0.2), q(0.12), q(0.1), ch, sem);
+      caixa(hx + q(0.76), hy + q(0.44), topo + q(0.06), q(0.12), q(0.12), q(0.7), ch, sem); caixa(hx + q(0.86), hy + q(0.44), topo + q(0.42), q(0.2), q(0.12), q(0.1), ch, sem);
+      if (frente) naFace(fc, hx, hy, s, s, q(0.42), 0, q(0.16), hz + q(0.27), q(0.11), '#e53935');
+    }
+    else if (k === 'gorroDuende') {   // gorro verde de duende com guizo (coleção de Natal do apoiador)
+      bloco(-0.04, 0, 1.08, 0.14, '#c62828'); bloco(0.06, 0.14, 0.88, 0.22, '#2e7d32'); bloco(0.2, 0.36, 0.6, 0.24, '#2e7d32'); bloco(0.32, 0.6, 0.36, 0.2, '#388e3c');
+      caixa(hx + q(0.56), hy + q(0.42), topo + q(0.72), q(0.32), q(0.16), q(0.14), '#388e3c', sem); caixa(hx + q(0.86), hy + q(0.43), topo + q(0.62), q(0.14), q(0.14), q(0.14), '#ffd84a', sem);
+    }
     else if (k === 'gorroSaci') { bloco(0, 0, 1, 0.25, '#d32f2f'); bloco(0.15, 0.25, 0.7, 0.3, '#d32f2f'); bloco(0.3, 0.55, 0.4, 0.3, '#d32f2f'); bloco(0.42, 0.85, 0.16, 0.2, '#d32f2f'); }
   }
   /* personagem de blocos: pernas, corpo, braços e cabeça cúbica; o rosto aparece na face para onde olha */
@@ -1722,12 +1733,15 @@
     { nivel: 4, plano: 'Educador maker', ic: '🔧', nome: 'Coleção Maker',
       itens: [['av', 'lanternaMaker', '⛑️'], ['pet', 'lanternaMaker', '⛑️', 'Capacete com lanterna para o pet'], ['cor', 'camisa:#f57c00', '👕', 'Macacão maker'], ['cor', 'calca:#1e4f8a', '👖', 'Calça de oficina']] },
     { nivel: 5, plano: 'Comunidade & mentoria', ic: '👑', nome: 'Coleção Mentoria',
-      itens: [['av', 'coroaCodigo', '👑'], ['pet', 'coroaCodigo', '👑', 'Coroa de código para o pet'], ['cor', 'camisa:#b8860b', '👕', 'Camiseta dourada'], ['cor', 'calca:#4a1838', '👖', 'Calça vinho'], ['cor', 'cabelo:#e8e8ee', '🤍', 'Cabelo prateado']] }
+      itens: [['av', 'coroaCodigo', '👑'], ['pet', 'coroaCodigo', '👑', 'Coroa de código para o pet'], ['cor', 'camisa:#b8860b', '👕', 'Camiseta dourada'], ['cor', 'calca:#4a1838', '👖', 'Calça vinho'], ['cor', 'cabelo:#e8e8ee', '🤍', 'Cabelo prateado']] },
+    // especial de Natal (dezembro de 2026): para todos os planos; quem liberar fica com as roupas o ano todo
+    { nivel: 1, plano: 'Apoiador entusiasta', rotulo: 'todos os planos', ic: '🎄', nome: 'Coleção de Natal',
+      itens: [['av', 'renaApoio', '🦌'], ['av', 'gorroDuende', '🧝'], ['pet', 'renaApoio', '🦌', 'Tiara de rena para o pet'], ['pet', 'gorroDuende', '🧝', 'Gorro de duende para o pet'], ['cor', 'camisa:#b71c1c', '🧶', 'Suéter vermelho de Natal'], ['cor', 'calca:#1b5e20', '👖', 'Calça verde pinheiro'], ['cor', 'camisa:#f4f1ea', '🤍', 'Suéter branco de neve']] }
   ];
-  Object.assign(NOMES_ENFEITE, { boneApoio: 'Boné do apoiador', oculosPixel: 'Óculos pixelados', aureolaBits: 'Auréola de bits', lanternaMaker: 'Capacete com lanterna', coroaCodigo: 'Coroa de código' });
+  Object.assign(NOMES_ENFEITE, { boneApoio: 'Boné do apoiador', oculosPixel: 'Óculos pixelados', aureolaBits: 'Auréola de bits', lanternaMaker: 'Capacete com lanterna', coroaCodigo: 'Coroa de código', renaApoio: 'Tiara de rena', gorroDuende: 'Gorro de duende' });
   function produtosColecao(loja) {
     const out = [];
-    for (const C of COLECAO_APOIO) for (const [tipo, id, ic, nome] of C.itens) if (LOJA_KIT[tipo] === loja) out.push({ tipo, id, ic, preco: 0, nome: nome || NOMES_ENFEITE[id], plano: C.nivel });
+    COLECAO_APOIO.forEach((C, col) => { for (const [tipo, id, ic, nome] of C.itens) if (LOJA_KIT[tipo] === loja) out.push({ tipo, id, ic, preco: 0, nome: nome || NOMES_ENFEITE[id], plano: C.nivel, col }); });
     return out;
   }
   // põe no guarda-roupa os conjuntos do plano liberado neste aparelho (e os dos planos abaixo); devolve os conjuntos novos
@@ -1748,7 +1762,7 @@
       ${aviso ? `<p class="resgate-msg ${aviso.ok ? 'ok' : 'bad'}" role="status">${aviso.msg}</p>` : ''}
       ${a ? `<p class="small">Liberada neste aparelho: ${COLECAO_APOIO.filter(C => a.nivel >= C.nivel).map(C => `${C.ic} ${C.nome}`).join(', ')}.</p>`
         : `<form id="colecao-f"><label for="colecao-s">Senha da área premium</label><input id="colecao-s" type="password" autocomplete="current-password"><button type="button" class="hb verde" id="colecao-b">Liberar</button></form>`}
-      <p class="muted small">Roupas, cores e enfeites só de aparência, sem vantagem no jogo. Cada plano libera a sua coleção e as dos planos abaixo: ${COLECAO_APOIO.map(C => `${C.ic} ${C.nome} (${esc(C.plano)})`).join(' · ')}.</p></details>`;
+      <p class="muted small">Roupas, cores e enfeites só de aparência, sem vantagem no jogo. Cada plano libera a sua coleção e as dos planos abaixo: ${COLECAO_APOIO.map(C => `${C.ic} ${C.nome} (${esc(C.rotulo || C.plano)})`).join(' · ')}.</p></details>`;
   }
   function ligaColecao(el, refaz) {
     const b = el.querySelector('#colecao-b'), c = el.querySelector('#colecao-s');
@@ -1868,8 +1882,8 @@
       const meta = S.banco.meta && S.banco.meta.loja === lojaAtual ? `<p class="small">🎯 Sua meta no banco: ${S.banco.meta.ic} ${esc(S.banco.meta.nome)}. Você tem ${S.pontos} ⭐ no saldo e ${Math.floor(S.banco.poup)} ⭐ na poupança.</p>` : '';
       el.innerHTML = conta + meta + formResgate(avisoKit) + (lojaAtual === 'roupa' || lojaAtual === 'pet' ? formColecao(avisoColecao) : '') + `<p class="muted small">${Lj.texto} À vista tem 10% de desconto; parcelado tem juros. Para levar, acerte a conta do pagamento.</p>
         <div class="produtos">${lista.map((p, i) => `<button type="button" class="prod ${p.ev ? 'exclusivo' : ''} ${p.kit ? 'kit' : ''} ${p.plano ? 'kit colecao' : ''}" data-prod="${i}" ${temProduto(p) ? 'disabled' : ''}>
-          ${p.ev ? `<span class="selo">${p.ev.ic} Só no ${esc(p.ev.nome)}</span>` : ''}${p.kit ? `<span class="selo">${KITS_APOIO[p.kit].ic} Kit ${esc(KITS_APOIO[p.kit].curto)}</span>` : ''}${p.plano ? `<span class="selo">${COLECAO_APOIO[p.plano - 1].ic} ${esc(COLECAO_APOIO[p.plano - 1].nome)}</span>` : ''}<span class="p-ic">${p.ic}</span><span class="p-nome">${esc(p.nome)}</span>
-          <span class="p-preco">${temProduto(p) ? '✓ Já é seu' : p.kit ? '🔒 Com código' : p.plano ? `🔒 Plano ${esc(COLECAO_APOIO[p.plano - 1].plano)}` : `${p.preco} ⭐`}</span>${p.tipo === 'inv' || p.tipo === 'movel' ? `<small class="muted">você tem ${p.tipo === 'inv' ? S.inv[p.id] || 0 : S.casa.guardados[p.id] || 0}${p.tipo === 'movel' ? ' guardado(s)' : ''}</small>` : ''}</button>`).join('')}</div>
+          ${p.ev ? `<span class="selo">${p.ev.ic} Só no ${esc(p.ev.nome)}</span>` : ''}${p.kit ? `<span class="selo">${KITS_APOIO[p.kit].ic} Kit ${esc(KITS_APOIO[p.kit].curto)}</span>` : ''}${p.plano ? `<span class="selo">${COLECAO_APOIO[p.col ?? p.plano - 1].ic} ${esc(COLECAO_APOIO[p.col ?? p.plano - 1].nome)}</span>` : ''}<span class="p-ic">${p.ic}</span><span class="p-nome">${esc(p.nome)}</span>
+          <span class="p-preco">${temProduto(p) ? '✓ Já é seu' : p.kit ? '🔒 Com código' : p.plano ? `🔒 Plano ${esc(COLECAO_APOIO[p.col ?? p.plano - 1].plano)}` : `${p.preco} ⭐`}</span>${p.tipo === 'inv' || p.tipo === 'movel' ? `<small class="muted">você tem ${p.tipo === 'inv' ? S.inv[p.id] || 0 : S.casa.guardados[p.id] || 0}${p.tipo === 'movel' ? ' guardado(s)' : ''}</small>` : ''}</button>`).join('')}</div>
         <p class="muted small">Crédito: 250 ⭐ + 60 por fase concluída. As parcelas são cobradas uma por dia; com parcela atrasada, só dá para comprar à vista.</p>`;
       el.querySelectorAll('[data-prod]').forEach(b => b.addEventListener('click', () => {
         const p = lista[+b.dataset.prod];
